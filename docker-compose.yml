@@ -1,0 +1,27 @@
+services:
+  voice-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_VERSION: 3.11.6
+    container_name: acmecafe_backend
+    ports:
+      - "8033:8033"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FLASK_PORT=8033
+      - LIVEKIT_API_KEY=${LIVEKIT_API_KEY}
+      - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET}
+    user: "10001"
+    networks:
+      - acmecafe_network
+
+networks:
+  acmecafe_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.200.100.0/24
+
